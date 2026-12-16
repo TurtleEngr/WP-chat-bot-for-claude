@@ -53,8 +53,9 @@ Source: <https://github.com/TurtleEngr/WP-chat-bot-for-claude>
 1.  Clone (or fork) this repo.
 2.  Or click on the latest \"tag,\" select the \"Source code\" link to
     download the zip file, then unzip the file.
-3.  Run \"make build\" to build and create the zip package.
-4.  Install `dist/chat-bot-for-claude-VER.zip`{.verbatim} plugin, with
+3.  See the Makefile for required packages and scripts.
+4.  Run \"make build\" to build and create the zip package.
+5.  Install `dist/chat-bot-for-claude-VER.zip`{.verbatim} plugin, with
     the above **Install Zip File** directions.
 
 ## Usage

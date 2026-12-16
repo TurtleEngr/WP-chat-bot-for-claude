@@ -4,7 +4,6 @@
   # git
   # make
   # pandoc
-  # subversion
 
 # Required Scripts:
   # org2html.sh
