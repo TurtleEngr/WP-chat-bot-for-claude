@@ -130,6 +130,7 @@ docs/index.html : README.org VERSION
 	sed -i "s/VERSION/$$(cat VERSION)/" $@
 	sed -i 's/\&amp;/\&/g' $@
 	sed -i 's;assets/;;g' $@
+	sed -i 's/{.verbatim}//g' $@
 
 docs/screenshot-1.png : assets/screenshot-1.png
 	cp $? $@
