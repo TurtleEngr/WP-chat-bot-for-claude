@@ -201,47 +201,47 @@ These internal constants can be changed. The defaults values are shown
 here. Also, some of these values will be shown in the Claude Chat
 Settings admin form.
 
-+ *cb4c_gFetchTimeOut*: 5sec for each URL fetch
++ =cb4c_gFetchTimeOut=: 5sec for each URL fetch
 
-+ *cb4c_gResponseBudget*: 20sec for the whole response
++ =cb4c_gResponseBudget=: 20sec for the whole response
 
-+ *cb4c_gRateLimit*: 10 per min
++ =cb4c_gRateLimit=: 10 per min
 
-+ *cb4c_gPreFetchTtl*: 3600 sec (1 hour)
++ =cb4c_gPreFetchTtl=: 3600 sec (1 hour)
 
-+ *cb4c_gMaxPreFetchUrls*: 10
++ =cb4c_gMaxPreFetchUrls=: 10
   + Pre-fetch list limits. Content is cached in a transient for this
     many seconds, keyed by a hash of the URL list.
 
-+ *cb4c_gMaxFetchBytes*: 256 KB
++ =cb4c_gMaxFetchBytes=: 256 KB
 
-+ *cb4c_gMaxFetchChars*: 20 KB
++ =cb4c_gMaxFetchChars=: 20 KB
   + The byte cap protects PHP memory; the character cap protects the
     token budget --- a single large page can otherwise crowd out the
     Prefix Prompt and the user's actual question. */
 
-+ *cb4c_gMaxToolRounds*: 5
++ =cb4c_gMaxToolRounds=: 5
   + Max number of =send/tool_result= round trips. The response budget is
     the primary stop condition; this is a backstop so a model that keeps
     asking for cheap, fast fetches cannot loop indefinitely inside the
     budget.
 
-+ *cb4c_gMaxResponseBytes*: 4 MB
++ =cb4c_gMaxResponseBytes=: 4 MB
 
-+ *cb4c_gMaxLogDumpChars*: 4 KB
++ =cb4c_gMaxLogDumpChars=: 4 KB
 
-+ *cb4c_gMaxPrefixPrompt*: 65 KB
++ =cb4c_gMaxPrefixPrompt=: 65 KB
 
-+ *cb4c_gLogDir*: =dirname(ABSPATH) . '/chat-bot-for-claude-log'=
++ =cb4c_gLogDir=: =dirname(ABSPATH) . '/chat-bot-for-claude-log'=
   + The directory one level above the WordPress root. If WordPress is
     installed in a subdirectory of =public_html=, change this so the
     log is still outside the web root.
 
-+ *cb4c_gLogFile*: =claude_log.org=
++ =cb4c_gLogFile=: =claude_log.org=
 
 *** Prefix Prompt
 
-Registered in cb4c_fRegisterSettings() with =sanitize_textarea_field=
+Registered in =cb4c_fRegisterSettings()= with =sanitize_textarea_field=
 as its sanitize callback (multi-line safe).
 
 Added at the bottom of the settings form via

@@ -225,31 +225,32 @@
   admin form.</p>
   <ul>
     <li>
-      <p><strong>cb4c<sub>gFetchTimeOut</sub></strong>: 5sec for each URL
+      <p><code class="verbatim">cb4c_gFetchTimeOut</code>: 5sec for each URL
       fetch</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gResponseBudget</sub></strong>: 20sec for the whole
-      response</p>
+      <p><code class="verbatim">cb4c_gResponseBudget</code>: 20sec for the
+      whole response</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gRateLimit</sub></strong>: 10 per min</p>
+      <p><code class="verbatim">cb4c_gRateLimit</code>: 10 per min</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gPreFetchTtl</sub></strong>: 3600 sec (1 hour)</p>
+      <p><code class="verbatim">cb4c_gPreFetchTtl</code>: 3600 sec (1
+      hour)</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gMaxPreFetchUrls</sub></strong>: 10</p>
+      <p><code class="verbatim">cb4c_gMaxPreFetchUrls</code>: 10</p>
       <ul>
         <li>Pre-fetch list limits. Content is cached in a transient for this
         many seconds, keyed by a hash of the URL list.</li>
       </ul>
     </li>
     <li>
-      <p><strong>cb4c<sub>gMaxFetchBytes</sub></strong>: 256 KB</p>
+      <p><code class="verbatim">cb4c_gMaxFetchBytes</code>: 256 KB</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gMaxFetchChars</sub></strong>: 20 KB</p>
+      <p><code class="verbatim">cb4c_gMaxFetchChars</code>: 20 KB</p>
       <ul>
         <li>The byte cap protects PHP memory; the character cap protects the
         token budget — a single large page can otherwise crowd out the Prefix
@@ -257,7 +258,7 @@
       </ul>
     </li>
     <li>
-      <p><strong>cb4c<sub>gMaxToolRounds</sub></strong>: 5</p>
+      <p><code class="verbatim">cb4c_gMaxToolRounds</code>: 5</p>
       <ul>
         <li>Max number of <code class="verbatim">send/tool_result</code>
         round trips. The response budget is the primary stop condition; this
@@ -266,16 +267,16 @@
       </ul>
     </li>
     <li>
-      <p><strong>cb4c<sub>gMaxResponseBytes</sub></strong>: 4 MB</p>
+      <p><code class="verbatim">cb4c_gMaxResponseBytes</code>: 4 MB</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gMaxLogDumpChars</sub></strong>: 4 KB</p>
+      <p><code class="verbatim">cb4c_gMaxLogDumpChars</code>: 4 KB</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gMaxPrefixPrompt</sub></strong>: 65 KB</p>
+      <p><code class="verbatim">cb4c_gMaxPrefixPrompt</code>: 65 KB</p>
     </li>
     <li>
-      <p><strong>cb4c<sub>gLogDir</sub></strong>: <code class=
+      <p><code class="verbatim">cb4c_gLogDir</code>: <code class=
       "verbatim">dirname(ABSPATH) . '/chat-bot-for-claude-log'</code></p>
       <ul>
         <li>The directory one level above the WordPress root. If WordPress is
@@ -285,14 +286,14 @@
       </ul>
     </li>
     <li>
-      <p><strong>cb4c<sub>gLogFile</sub></strong>: <code class=
+      <p><code class="verbatim">cb4c_gLogFile</code>: <code class=
       "verbatim">claude_log.org</code></p>
     </li>
   </ul>
   <h3 id="prefix-prompt">Prefix Prompt</h3>
-  <p>Registered in cb4c<sub>fRegisterSettings</sub>() with <code class=
-  "verbatim">sanitize_textarea_field</code> as its sanitize callback
-  (multi-line safe).</p>
+  <p>Registered in <code class="verbatim">cb4c_fRegisterSettings()</code>
+  with <code class="verbatim">sanitize_textarea_field</code> as its sanitize
+  callback (multi-line safe).</p>
   <p>Added at the bottom of the settings form via <code class=
   "verbatim">cb4c_fSettingsInit().</code> It uses <code class=
   "verbatim">cb4c_fTextareaFieldCallback()</code> that renders a
