@@ -1,6 +1,6 @@
 # Chat Bot For Claude (WordPress Plugin)
 
-<p><img src="https://img.shields.io/badge/version-2.5.4-orange.svg"/></p>
+<p><img src="https://img.shields.io/badge/version-2.5.3-orange.svg"/></p>
 <p><img src="https://img.shields.io/badge/WordPress-Compatible-blue.svg"/></p>
 ```
 Integrate the Claude AI chat interface into your WordPress website using
