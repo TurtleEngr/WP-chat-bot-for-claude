@@ -6,23 +6,6 @@
 Integrate the Claude AI chat interface into your WordPress website using
 a simple shortcode.
 
-## Claude Models
-
-When the Settings page is displayed, the Model list is read from the
-Models API (<https://platform.claude.com/docs/en/api/models/list>),
-newest to oldest, using the saved API Key. If there is no API Key, or
-the API call fails, only the saved model is listed, with a note to enter
-or check the API Key.
-
-Currently (as of 2026) it looks like the Claude models are valid for at
-least a year. If the chat bot stops working, visit the admin page to see
-a refreshed list of models. You can look for deprecated models at:
-[Model
-Deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
-Also you will want to look at the
-[pricing](https://platform.claude.com/docs/en/about-claude/pricing) page
-for the models.
-
 ## Features
 
 -   Put the `[claude_chat]`{.verbatim} shortcode on any page or post and
@@ -51,7 +34,7 @@ for the models.
     so only the admin interface can view the log. The \"View Log\" and
     \"Clear Logs\" buttons are on the settings page.
 
-## Install Zip File
+## Install with Zip File
 
 1.  Download the latest zip file from the \"release\" directory at:
     [WP-chat-bot-for-claude](https://moria.whyayh.com/rel/released/software/own/WP-chat-bot-for-claude/)
@@ -63,7 +46,7 @@ for the models.
     settings, and save.
 6.  See the \"Admin Configuration\" section for more.
 
-## Build/Install
+## Install with Build
 
 Source: <https://github.com/TurtleEngr/WP-chat-bot-for-claude>
 
@@ -86,6 +69,23 @@ On the page or post, you will want to add some directions around the
 chat area. See
 [example-settings.org](https://github.com/TurtleEngr/WP-chat-bot-for-claude/blob/develop/example-settings.org)
 for an example page.
+
+## Claude Models
+
+When the Settings page is displayed, the Model list is read from the
+Models API (<https://platform.claude.com/docs/en/api/models/list>),
+newest to oldest, using the saved API Key. If there is no API Key, or
+the API call fails, only the saved model is listed, with a note to enter
+or check the API Key.
+
+Currently (as of 2026) it looks like the Claude models are valid for at
+least a year. If the chat bot stops working, visit the admin page to see
+a refreshed list of models. You can look for deprecated models at:
+[Model
+Deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+Also you will want to look at the
+[pricing](https://platform.claude.com/docs/en/about-claude/pricing) page
+for the models.
 
 ## Admin Configuration
 
