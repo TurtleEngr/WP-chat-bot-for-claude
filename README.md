@@ -3,10 +3,6 @@
 <p><img src="https://img.shields.io/badge/version-2.5.4-orange.svg"/></p>
 <p><img src="https://img.shields.io/badge/WordPress-Compatible-blue.svg"/></p>
 ```
-[[https://img.shields.io/badge/version-2.5.4-orange.svg][version]]
-
-[[https://img.shields.io/badge/WordPress-Compatible-blue.svg][WordPress]]
-
 Integrate the Claude AI chat interface into your WordPress website using
 a simple shortcode.
 

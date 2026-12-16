@@ -35,6 +35,7 @@ mDocList = \
 	docs/screenshot-1.png \
 	docs/screenshot-2.png \
 	docs/index.html \
+	README.html \
 	README.md
 
 mBranch = $$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
@@ -135,6 +136,9 @@ docs/screenshot-1.png : assets/screenshot-1.png
 	cp $? $@
 
 docs/screenshot-2.png : assets/screenshot-2.png
+	cp $? $@
+
+README.html : docs/index.html
 	cp $? $@
 
 README.md : README.org VERSION

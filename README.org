@@ -69,12 +69,6 @@ blockquote {
 <p><img src="https://img.shields.io/badge/WordPress-Compatible-blue.svg"/></p>
 #+END_EXPORT
 
-#+BEGIN_EXPORT markdown
-[[https://img.shields.io/badge/version-VERSION-orange.svg][version]]
-
-[[https://img.shields.io/badge/WordPress-Compatible-blue.svg][WordPress]]
-#+END_EXPORT
-
 Integrate the Claude AI chat interface into your WordPress website using
 a simple shortcode.
 
