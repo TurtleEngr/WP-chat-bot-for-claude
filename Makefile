@@ -75,7 +75,7 @@ save development : check-dev
 	-git ci -am Updated
 	git push origin $(mBranch)
 	-ssh $(mServer) mkdir -p $(mPubDev)
-	rsync -a README.* readme.txt dist/chat-bot-for-claude-$$(cat VERSION).zip $(mServer):$(mPubDev)
+	rsync -a README.* readme.txt assets/* dist/chat-bot-for-claude-$$(cat VERSION).zip $(mServer):$(mPubDev)
 	cp VERSION VERSION-dev
 	-git ci -am Updated
 	git push origin $(mBranch)
@@ -92,7 +92,7 @@ publish : check-pub
 	git push --tags origin main
 	git co develop
 	-ssh $(mServer) mkdir -p $(mPubRel)
-	rsync -a README.* readme.txt dist/chat-bot-for-claude-$$(cat VERSION).zip $(mServer):$(mPubRel)
+	rsync -a README.* readme.txt assets/* dist/chat-bot-for-claude-$$(cat VERSION).zip $(mServer):$(mPubRel)
 	cp VERSION VERSION-pub
 	incver.sh -p
 	-git ci -am Updated
