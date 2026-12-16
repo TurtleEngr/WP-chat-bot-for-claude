@@ -64,9 +64,16 @@ blockquote {
 #+END_EXPORT
 * Chat Bot For Claude (WordPress Plugin)
 
+#+BEGIN_EXPORT html
+<p><img src="https://img.shields.io/badge/version-VERSION-orange.svg"/></p>
+<p><img src="https://img.shields.io/badge/WordPress-Compatible-blue.svg"/></p>
+#+END_EXPORT
+
+#+BEGIN_EXPORT markdown
 [[https://img.shields.io/badge/version-VERSION-orange.svg][version]]
 
 [[https://img.shields.io/badge/WordPress-Compatible-blue.svg][WordPress]]
+#+END_EXPORT
 
 Integrate the Claude AI chat interface into your WordPress website using
 a simple shortcode.
@@ -95,7 +102,7 @@ for the models.
 + A "Prefix Prompt" is sent as the system prompt on every request.
   This is where the "personality," "goals," and "limits" are
   specified.  To save costs the system prompt is cached for an hour.
-  
+
 + "Follow Links" checkbox. If checked, Claude is allowed to fetch
   external web links named in the prompt or in the visitor's question.
 

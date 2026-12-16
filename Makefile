@@ -32,7 +32,9 @@ mBuildList = \
 	dist/chat-bot-for-claude/LICENSE
 
 mDocList = \
-	README.html \
+	docs/screenshot-1.png \
+	docs/screenshot-2.png \
+	docs/index.html \
 	README.md
 
 mBranch = $$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
@@ -63,8 +65,10 @@ update :
 	git co $(mBranch)
 	git pull origin $(mBranch)
 
-build : clean update $(mDocList) $(mProduct)
+build : clean update docs $(mProduct)
 	@echo 'If OK, make save'
+
+docs : $(mDocList)
 
 save development : check-dev
 	-git ci -am Updated
@@ -119,10 +123,19 @@ $(mProduct) : $(mBuildList)
 	cd dist; zip -r chat-bot-for-claude-$$(cat ../VERSION).zip chat-bot-for-claude
 	-touch $@
 
-README.html : README.org VERSION
+docs/index.html : README.org VERSION
+	rm-trailing-sp $?
+	sed -i "s/^ver-[0-9.]*/ver-$$(cat VERSION)/" README.org
 	org2html.sh -i README.org -o $@ -s 2
 	sed -i "s/VERSION/$$(cat VERSION)/" $@
-	rm-trailing-sp $@
+	sed -i 's/\&amp;/\&/g' $@
+	sed -i 's;assets/;;g' $@
+
+docs/screenshot-1.png : assets/screenshot-1.png
+	cp $? $@
+
+docs/screenshot-2.png : assets/screenshot-2.png
+	cp $? $@
 
 README.md : README.org VERSION
 	pandoc -f org -t markdown <README.org | awk '/<!DOCTYPE html>/,/```/ {next} /```{=html}/ {next} {print $$0}' >$@
