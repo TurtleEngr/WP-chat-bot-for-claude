@@ -8,7 +8,7 @@ a simple shortcode.
 
 ## Features
 
--   Put the `[claude_chat]`{.verbatim} shortcode on any page or post and
+-   Put the `[claude_chat]` shortcode on any page or post and
     the chat box will be ready for user questions.
 
 -   Choice of Claude model and max tokens.
@@ -55,7 +55,7 @@ Source: <https://github.com/TurtleEngr/WP-chat-bot-for-claude>
     download the zip file, then unzip the file.
 3.  See the Makefile for required packages and scripts.
 4.  Run \"make build\" to build and create the zip package.
-5.  Install `dist/chat-bot-for-claude-VER.zip`{.verbatim} plugin, with
+5.  Install `dist/chat-bot-for-claude-VER.zip` plugin, with
     the above **Install Zip File** directions.
 
 ## Usage
@@ -105,15 +105,15 @@ configure the following options:
 -   **Prefix Prompt**: Define a prompt that is sent as the system prompt
     on every request.
 -   **Save Settings** button: Save the current settings.
--   **View Log** button: open the chat log (`claude_log.org`{.verbatim})
+-   **View Log** button: open the chat log (`claude_log.org`)
     in a new browser tab.
 -   **Clear Logs** button: remove the text in the chat log
-    (`claude_log.org`{.verbatim}).
+    (`claude_log.org`).
 
-The chat log is in the `chat-bot-for-claude-log`{.verbatim} directory,
+The chat log is in the `chat-bot-for-claude-log` directory,
 one level above the WordPress root (for example, above
-`public_html`{.verbatim}), so it cannot be read from the web. Errors are
-written to the PHP error log with `error_log()`{.verbatim}.
+`public_html`), so it cannot be read from the web. Errors are
+written to the PHP error log with `error_log()`.
 
 See
 [example-settings.org](https://github.com/TurtleEngr/WP-chat-bot-for-claude/blob/develop/example-settings.org)
@@ -149,68 +149,68 @@ These internal constants can be changed. The defaults values are shown
 here. Also, some of these values will be shown in the Claude Chat
 Settings admin form.
 
--   `cb4c_gFetchTimeOut`{.verbatim}: 5sec for each URL fetch
+-   `cb4c_gFetchTimeOut`: 5sec for each URL fetch
 
--   `cb4c_gResponseBudget`{.verbatim}: 20sec for the whole response
+-   `cb4c_gResponseBudget`: 20sec for the whole response
 
--   `cb4c_gRateLimit`{.verbatim}: 10 per min
+-   `cb4c_gRateLimit`: 10 per min
 
--   `cb4c_gPreFetchTtl`{.verbatim}: 3600 sec (1 hour)
+-   `cb4c_gPreFetchTtl`: 3600 sec (1 hour)
 
--   `cb4c_gMaxPreFetchUrls`{.verbatim}: 10
+-   `cb4c_gMaxPreFetchUrls`: 10
 
     -   Pre-fetch list limits. Content is cached in a transient for this
         many seconds, keyed by a hash of the URL list.
 
--   `cb4c_gMaxFetchBytes`{.verbatim}: 256 KB
+-   `cb4c_gMaxFetchBytes`: 256 KB
 
--   `cb4c_gMaxFetchChars`{.verbatim}: 20 KB
+-   `cb4c_gMaxFetchChars`: 20 KB
 
     -   The byte cap protects PHP memory; the character cap protects the
         token budget --- a single large page can otherwise crowd out the
         Prefix Prompt and the user\'s actual question. \*/
 
--   `cb4c_gMaxToolRounds`{.verbatim}: 5
+-   `cb4c_gMaxToolRounds`: 5
 
-    -   Max number of `send/tool_result`{.verbatim} round trips. The
+    -   Max number of `send/tool_result` round trips. The
         response budget is the primary stop condition; this is a
         backstop so a model that keeps asking for cheap, fast fetches
         cannot loop indefinitely inside the budget.
 
--   `cb4c_gMaxResponseBytes`{.verbatim}: 4 MB
+-   `cb4c_gMaxResponseBytes`: 4 MB
 
--   `cb4c_gMaxLogDumpChars`{.verbatim}: 4 KB
+-   `cb4c_gMaxLogDumpChars`: 4 KB
 
--   `cb4c_gMaxPrefixPrompt`{.verbatim}: 65 KB
+-   `cb4c_gMaxPrefixPrompt`: 65 KB
 
--   `cb4c_gLogDir`{.verbatim}:
-    `dirname(ABSPATH) . '/chat-bot-for-claude-log'`{.verbatim}
+-   `cb4c_gLogDir`:
+    `dirname(ABSPATH) . '/chat-bot-for-claude-log'`
 
     -   The directory one level above the WordPress root. If WordPress
-        is installed in a subdirectory of `public_html`{.verbatim},
+        is installed in a subdirectory of `public_html`,
         change this so the log is still outside the web root.
 
--   `cb4c_gLogFile`{.verbatim}: `claude_log.org`{.verbatim}
+-   `cb4c_gLogFile`: `claude_log.org`
 
 ### Prefix Prompt
 
-Registered in `cb4c_fRegisterSettings()`{.verbatim} with
-`sanitize_textarea_field`{.verbatim} as its sanitize callback
+Registered in `cb4c_fRegisterSettings()` with
+`sanitize_textarea_field` as its sanitize callback
 (multi-line safe).
 
 Added at the bottom of the settings form via
-`cb4c_fSettingsInit().`{.verbatim} It uses
-`cb4c_fTextareaFieldCallback()`{.verbatim} that renders a &lt;textarea\>
+`cb4c_fSettingsInit().` It uses
+`cb4c_fTextareaFieldCallback()` that renders a &lt;textarea\>
 (6 rows × 60 cols) with a description explaining the caching behavior.
 Leaving it blank disables the feature entirely.
 
-prefix + `cache_control`{.verbatim} - `cb4c_fApiRequest()`{.verbatim}
+prefix + `cache_control` - `cb4c_fApiRequest()`
 
-When a prefix is saved, it is sent in the `system`{.verbatim} parameter,
+When a prefix is saved, it is sent in the `system` parameter,
 separate from the user message. Pre-fetched page text is added as a
 second system block.
 
-The `cache_control`{.verbatim}: ephemeral setting on the last system
+The `cache_control`: ephemeral setting on the last system
 block tells Anthropic\'s API to cache the system prompt across repeated
 requests --- reducing latency and token cost for long prompts. The
 anthropic-beta: prompt-caching-2024-07-31 header is added automatically.
@@ -218,10 +218,10 @@ anthropic-beta: prompt-caching-2024-07-31 header is added automatically.
 ### js or css
 
 -   **Styling**: Customize the chat interface by editing the
-    `css/chat-bot-for-claude.css`{.verbatim} file.
+    `css/chat-bot-for-claude.css` file.
 
 -   **JavaScript**: Add or modify functionality by editing the
-    `js/chat-bot-for-claude.js`{.verbatim} file.
+    `js/chat-bot-for-claude.js` file.
 
 js/chat-bot-for-claude.js --- The JavaScript only handles the chat UI:
 capturing the user\'s input, sending it to admin-ajax.php via AJAX, and
@@ -254,7 +254,7 @@ needed.
     -   Model - Pick the model you want
     -   Max Tokens - Range: 1 to 8096
     -   Follow Links - checkbox
-        -   When checked, Claude may call the `fetch_url`{.verbatim}
+        -   When checked, Claude may call the `fetch_url`
             tool to read URLs named in the prompt or the user question.
             Each fetch times out after 5s; the whole fetch loop stops
             after 20s and answers with what it has. Adds an API round
@@ -268,15 +268,15 @@ needed.
     -   Prefix Prompt - textbox
         -   Optional. Sent as the system prompt on every request,
             keeping it separate from user input. Uses
-            `cache_control`{.verbatim} to save costs. Leave blank to
+            `cache_control` to save costs. Leave blank to
             disable. Max 65,536 bytes.
     -   Save Settings - Save any changes.
-    -   View Log - Open the chat log (`claude_log.org`{.verbatim}) in a
+    -   View Log - Open the chat log (`claude_log.org`) in a
         new browser tab.
     -   Clear Logs - Remove the text in the chat log
-        (`claude_log.org`{.verbatim}).
+        (`claude_log.org`).
         -   The chat log is at:
-            `WP-ROOT/../chat-bot-for-claude-log/claude_log.org`{.verbatim}
+            `WP-ROOT/../chat-bot-for-claude-log/claude_log.org`
         -   Errors are written to the PHP error log.
 
 ## Support

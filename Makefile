@@ -130,7 +130,6 @@ docs/index.html : README.org VERSION
 	sed -i "s/VERSION/$$(cat VERSION)/" $@
 	sed -i 's/\&amp;/\&/g' $@
 	sed -i 's;assets/;;g' $@
-	sed -i 's/{.verbatim}//g' $@
 
 docs/screenshot-1.png : assets/screenshot-1.png
 	cp $? $@
@@ -146,6 +145,7 @@ README.md : README.org VERSION
 	sed -i "s/VERSION/$$(cat VERSION)/" $@
 	sed -i 's/^\[version]/![version]/' $@
 	sed -i 's/^\[WordPress]/![WordPress]/' $@
+	sed -i 's/{.verbatim}//g' $@
 	rm-trailing-sp $@
 
 check-dev :
